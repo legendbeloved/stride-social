@@ -1,0 +1,7 @@
+{
+  "name": "Stride Social",
+  "description": "A community-driven walking app using liquid glass aesthetics to transform daily commutes into social movements.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

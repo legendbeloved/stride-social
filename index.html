@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stride Social</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+      @layer base {
+        :root {
+          --primary: #0E4D44;
+          --accent: #D9522B;
+          
+          /* Light Mode Theme */
+          --bg-gradient-start: #F4F7F6;
+          --bg-gradient-end: #DDE6E4;
+          --text-main: #0E4D44;
+          --text-muted: #4B6360;
+          
+          /* Liquid Glass Physics - LIGHT */
+          --glass-surface: rgba(255, 255, 255, 0.4);
+          --glass-border: rgba(255, 255, 255, 0.5);
+          --glass-reflect: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 60%);
+          --glass-shadow: 0 8px 32px 0 rgba(14, 77, 68, 0.1);
+          --glass-shadow-hover: 0 12px 40px rgba(14, 77, 68, 0.15);
+          --chart-track: #E2E8F0;
+          --input-bg: rgba(255, 255, 255, 0.4);
+        }
+        .dark {
+          /* Dark Mode Theme */
+          --bg-gradient-start: #0A1A18;
+          --bg-gradient-end: #0E4D44;
+          --text-main: #FFFFFF;
+          --text-muted: #A3B3B1;
+
+          /* Liquid Glass Physics - DARK */
+          --glass-surface: rgba(10, 26, 24, 0.4);
+          --glass-border: rgba(255, 255, 255, 0.1);
+          --glass-reflect: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+          --glass-shadow: 0 15px 45px -10px rgba(0, 0, 0, 0.5);
+          --glass-shadow-hover: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+          --chart-track: rgba(255, 255, 255, 0.1);
+          --input-bg: rgba(0, 0, 0, 0.25);
+        }
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0E4D44 0%, #D9522B 100%);
+        background-attachment: fixed;
+        color: var(--text-main);
+        transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: 'Crimson Pro', serif;
+      }
+
+      .liquid-glass {
+        background: var(--glass-surface);
+        background-image: var(--glass-reflect);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .glass-interactive:hover {
+        transform: translateY(-6px) scale(1.015);
+        box-shadow: var(--glass-shadow-hover);
+        border-color: var(--accent);
+      }
+
+      .streak-glow {
+        filter: drop-shadow(0 0 15px rgba(217, 82, 43, 0.5));
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      ::-webkit-scrollbar { display: none; }
+      * { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Custom animations for theme transitions */
+      .theme-transition {
+        transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0E4D44",
+              accent: "#D9522B",
+              "background-light": "#F4F7F6",
+              "background-dark": "#0A1A18",
+            },
+            fontFamily: {
+              display: ['Crimson Pro', 'serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react-dom": "https://esm.sh/react-dom@^19.2.4",
+        "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+        "recharts": "https://esm.sh/recharts@^3.7.0",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
